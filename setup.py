@@ -14,8 +14,8 @@ long_description = '\n\n'.join([
 
 setup(
     name='senaite.timeseries',
-    version='1.0a1',
-    description="An add-on for Plone",
+    version='1.0.2',
+    description="Time series results and graphs for SENAITE",
     long_description=long_description,
     # Get more from https://pypi.org/classifiers/
     classifiers=[
@@ -48,6 +48,8 @@ setup(
     python_requires=">=2.7,!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*",
     install_requires=[
         'setuptools',
+        'senaite.core',
+        'senaite.instruments',
         # -*- Extra requirements: -*-
         'z3c.jbot',
         'plone.api>=1.8.4',

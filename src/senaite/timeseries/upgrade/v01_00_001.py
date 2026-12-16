@@ -27,7 +27,7 @@ from senaite.timeseries.setuphandlers import setup_catalogs
 from senaite.core.catalog import SAMPLE_CATALOG
 from senaite.core.upgrade import upgradestep
 
-version = "1.0.2"
+version = "1.0.1"
 
 
 @upgradestep(PRODUCT_NAME, version)

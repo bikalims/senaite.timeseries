@@ -1,7 +1,7 @@
 from Products.validation import validation
 from Products.validation.interfaces.IValidator import IValidator
-from senaite.core.i18n import translate as _t
 from senaite.timeseries.config import _
+from senaite.core.i18n import translate as _t
 from zope.interface import implements
 import re
 

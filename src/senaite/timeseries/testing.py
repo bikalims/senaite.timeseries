@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
+from senaite.core.tests.layers import BASE_LAYER_FIXTURE
 from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
 from plone.app.testing import (
     applyProfile,
@@ -10,23 +10,23 @@ from plone.app.testing import (
 from plone.testing import z2
 
 import senaite.timeseries
+import transaction
 
 
 class SenaiteTimeseriesLayer(PloneSandboxLayer):
 
-    defaultBases = (PLONE_APP_CONTENTTYPES_FIXTURE,)
+    defaultBases = (BASE_LAYER_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
         # Load any other ZCML that is required for your tests.
         # The z3c.autoinclude feature is disabled in the Plone fixture base
         # layer.
-        import plone.restapi
 
-        self.loadZCML(package=plone.restapi)
         self.loadZCML(package=senaite.timeseries)
 
     def setUpPloneSite(self, portal):
         applyProfile(portal, "senaite.timeseries:default")
+        transaction.commit()
 
 
 SENAITE_TIMESERIES_FIXTURE = SenaiteTimeseriesLayer()

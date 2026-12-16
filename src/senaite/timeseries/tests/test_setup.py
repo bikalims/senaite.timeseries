@@ -28,6 +28,32 @@ class TestSetup(unittest.TestCase):
         else:
             self.installer = api.portal.get_tool('portal_quickinstaller')
 
+    def test_profile_upgrades(self):
+        setRoles(self.portal, TEST_USER_ID, ["Manager"])
+        setup = self.portal.portal_setup
+        profile = "senaite.timeseries:default"
+        fti = self.portal.portal_types["AnalysisRequest"]
+        self.assertIn("Attachment", fti.allowed_content_types)
+        for source in ("1000", "1001"):
+            fti.allowed_content_types = tuple(
+                t for t in fti.allowed_content_types if t != "Attachment")
+            setup.setLastVersionForProfile(profile, (source,))
+            setup.upgradeProfile(profile)
+            self.assertEqual(setup.getLastVersionForProfile(profile), ("1002",))
+            self.assertEqual(fti.allowed_content_types.count("Attachment"), 1)
+
+    def test_coa_range_flags(self):
+        import json
+        from senaite.timeseries.utils import format_timeseries
+
+        class Analysis(object):
+            ResultsRange = {"min": "0", "max": "6"}
+
+        rows = json.loads(format_timeseries(Analysis(), '[[0,6,6.1,"ND"]]'))
+        self.assertEqual([cell["OOR"] for cell in rows[0]],
+                         [False, False, True, False])
+        self.assertEqual(rows[0][-1]["val"], "ND")
+
     def test_product_installed(self):
         """Test if senaite.timeseries is installed."""
         self.assertTrue(self.installer.isProductInstalled(

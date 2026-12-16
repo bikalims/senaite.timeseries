@@ -26,7 +26,7 @@ from senaite.timeseries.setuphandlers import setup_catalogs, add_attachment_to_s
 from senaite.core.catalog import SAMPLE_CATALOG
 from senaite.core.upgrade import upgradestep
 
-version = "1.0.3"
+version = "1.0.2"
 
 
 @upgradestep(PRODUCT_NAME, version)
@@ -38,7 +38,7 @@ def upgrade(tool):
     )
 
     add_columnhide_defaults(tool)
-    add_attachment_to_sample(tool)
+    add_attachment_to_sample(api.get_portal())
 
     logger.info("{0} upgraded to version {1}".format(PRODUCT_NAME, version))
     return True

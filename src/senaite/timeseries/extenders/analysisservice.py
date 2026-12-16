@@ -9,7 +9,6 @@ def patched_toggle_result_type(self, result_type):
     if result_type and api.is_list(result_type):
         result_type = str(result_type[0])
 
-    print("patched_toggle_result_type: " + str(result_type))
     if result_type in ["numeric", "string", "text"]:
         self.add_show_field("DefaultResult")
         self.add_show_field("InterimFields")
@@ -48,7 +47,6 @@ def patched_can_change_keyword(self, keyword):
     Writable if no active analyses exist with the given keyword
     """
     # patched because it fixes bug in original
-    print("patched_can_change_keyword: " + str(keyword))
     query = {
         "portal_type": "Analysis",
         "is_active": True,

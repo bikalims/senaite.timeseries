@@ -39,6 +39,7 @@ def post_install(context):
     context = context._getImportContext(PROFILE_ID)
     portal = context.getSite()
     setup_catalogs(portal)
+    add_attachment_to_sample(portal)
 
 
 def uninstall(context):
