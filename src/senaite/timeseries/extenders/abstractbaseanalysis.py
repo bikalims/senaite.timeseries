@@ -71,7 +71,6 @@ time_series_columns_field = ExtRecordsField(
         "timeseriesvalidator",
         "timeseriestitlevalidator",
         "timeseriescolorvalidator",
-        "timeserieshidevalidator",
     ),
     subfields=(
         "ColumnType",
@@ -91,7 +90,6 @@ time_series_columns_field = ExtRecordsField(
         "ColumnType": "timeseriesvalidator",
         "ColumnTitle": "timeseriestitlevalidator",
         "ColumnColor": "timeseriescolorvalidator",
-        "ColumnHide": "timeserieshidevalidator",
     },
     subfield_types={
         "ColumnType": "string",
